@@ -6,3 +6,4 @@ tests/*.o
 tests/*.d
 test_tmp_*
 functional_tests.log
+doc/

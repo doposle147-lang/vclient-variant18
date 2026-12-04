@@ -24,6 +24,11 @@ test: unit_tests
 functional_test: vclient
 	bash tests/functional_tests.sh $(SERVER)
 
+# документация Doxygen (HTML в doc/html, PDF в doc/latex/refman.pdf)
+doc:
+	doxygen Doxyfile
+	$(MAKE) -C doc/latex
+
 tests/unit_tests.o: tests/unit_tests.cpp
 	$(CXX) $(CXXFLAGS) $(DEPFLAGS) -I. -c $< -o $@
 
@@ -33,6 +38,6 @@ tests/unit_tests.o: tests/unit_tests.cpp
 clean:
 	rm -f *.o *.d tests/*.o tests/*.d vclient unit_tests
 
-.PHONY: clean test functional_test
+.PHONY: clean test functional_test doc
 
 -include $(OBJS:.o=.d) tests/unit_tests.d

@@ -1,0 +1,22 @@
+# Конфигурация Doxygen для программы vclient
+# Формирование документации: doxygen Doxyfile
+# PDF: make -C doc/latex (результат doc/latex/refman.pdf)
+PROJECT_NAME           = "vclient"
+PROJECT_NUMBER         = 1.0
+PROJECT_BRIEF          = "Сетевой клиент системы обработки числовых векторов"
+OUTPUT_DIRECTORY       = doc
+INPUT                  = .
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = NO
+OUTPUT_LANGUAGE        = Russian
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = YES
+LATEX_OUTPUT           = latex
+USE_PDFLATEX           = YES
+PDF_HYPERLINKS         = YES
+HAVE_DOT               = NO
+WARN_IF_UNDOCUMENTED   = YES
+QUIET                  = YES
