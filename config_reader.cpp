@@ -1,3 +1,11 @@
+/**
+ * @file config_reader.cpp
+ * @author Вдовенков В.В.
+ * @version 1.0
+ * @date 2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация класса ConfigReader
+ */
 #include "config_reader.h"
 #include "errors.h"
 #include <fstream>

@@ -1,3 +1,11 @@
+/**
+ * @file authenticator.cpp
+ * @author Вдовенков В.В.
+ * @version 1.0
+ * @date 2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация класса Authenticator
+ */
 #include "authenticator.h"
 #include <cryptopp/filters.h>
 #include <cryptopp/hex.h>

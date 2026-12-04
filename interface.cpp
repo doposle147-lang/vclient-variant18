@@ -1,3 +1,11 @@
+/**
+ * @file interface.cpp
+ * @author Вдовенков В.В.
+ * @version 1.0
+ * @date 2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация класса UserInterface
+ */
 #include "interface.h"
 #include "communicator.h"
 #include "config_reader.h"
@@ -8,11 +16,17 @@
 #include <iostream>
 #include <sstream>
 
-// значения параметров по умолчанию
+/// Порт сервера по умолчанию
 static const char* DEFAULT_PORT = "33333";
+/// Файл с логином и паролем по умолчанию
 static const char* DEFAULT_CONFIG = "~/.config/vclient.conf";
 
-// заменяет ~ в начале пути на домашний каталог
+/**
+ * @brief Заменить ~ в начале пути на домашний каталог
+ * @param [in] path путь к файлу
+ * @return путь, в котором ~ заменен значением переменной окружения HOME
+ * @throw InterfaceError если переменная окружения HOME не задана
+ */
 static std::string expandHome(const std::string& path)
 {
     if (path.empty() || path[0] != '~')
@@ -26,10 +40,14 @@ static std::string expandHome(const std::string& path)
     return std::string(home) + path.substr(1);
 }
 
-// ширина справки: Boost считает длину строки в байтах, а русская буква занимает
-// 2 байта в UTF-8, поэтому при ширине по умолчанию (80) строки переносились
-// посреди буквы и в справке появлялись "битые" символы
+/**
+ * @brief Ширина строки справки
+ * @details Boost считает длину строки в байтах, а русская буква занимает
+ * 2 байта в UTF-8, поэтому при ширине по умолчанию (80) строки переносились
+ * посреди буквы и в справке появлялись "битые" символы.
+ */
 static const unsigned HELP_LINE_LENGTH = 160;
+/// Ширина колонки с описанием параметров в справке
 static const unsigned HELP_DESCRIPTION_LENGTH = 100;
 
 UserInterface::UserInterface() : desc("Параметры", HELP_LINE_LENGTH, HELP_DESCRIPTION_LENGTH)

@@ -1,18 +1,35 @@
+/**
+ * @file data_reader.cpp
+ * @author Вдовенков В.В.
+ * @version 1.0
+ * @date 2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация класса DataReader
+ */
 #include "data_reader.h"
 #include "errors.h"
 #include <fstream>
 #include <sstream>
 
-// максимальное значение для 32-битных полей (количество и размер векторов)
+/// Максимальное значение для 32-битных полей (количество и размер векторов)
 static const uint64_t MAX_UINT32 = 4294967295ULL;
 
-// возвращает текст с местом ошибки
+/**
+ * @brief Место ошибки для сообщений
+ * @param [in] path имя файла
+ * @param [in] lineNo номер строки файла
+ * @return строка вида DataReader::read(path=..., строка=...)
+ */
 static std::string where(const std::string& path, size_t lineNo)
 {
     return "DataReader::read(path=" + path + ", строка=" + std::to_string(lineNo) + ")";
 }
 
-// разбивает строку на слова по пробельным символам
+/**
+ * @brief Разбить строку на слова по пробельным символам
+ * @param [in] line строка файла
+ * @return слова строки (пустой вектор, если в строке только пробельные символы)
+ */
 static std::vector<std::string> split(const std::string& line)
 {
     std::istringstream ss(line);
@@ -23,8 +40,13 @@ static std::vector<std::string> split(const std::string& line)
     return words;
 }
 
-// читает следующую непустую строку и разбивает ее на слова,
-// возвращает false если файл закончился
+/**
+ * @brief Прочитать следующую непустую строку и разбить ее на слова
+ * @param [in,out] f поток файла
+ * @param [out] words слова прочитанной строки
+ * @param [in,out] lineNo номер последней прочитанной строки
+ * @return false, если файл закончился
+ */
 static bool nextLine(std::istream& f, std::vector<std::string>& words, size_t& lineNo)
 {
     std::string line;
@@ -39,7 +61,15 @@ static bool nextLine(std::istream& f, std::vector<std::string>& words, size_t& l
     return false;
 }
 
-// переводит слово в число, допускаются только цифры (число без знака)
+/**
+ * @brief Перевести слово в число без знака
+ * @details Допускаются только цифры, знаки и другие символы не допускаются.
+ * @param [in] word слово из файла
+ * @param [in] path имя файла (для сообщения об ошибке)
+ * @param [in] lineNo номер строки (для сообщения об ошибке)
+ * @return число типа uint64_t
+ * @throw DataFormatError если слово не является числом или число не помещается в uint64_t
+ */
 static uint64_t toNumber(const std::string& word, const std::string& path, size_t lineNo)
 {
     bool ok = !word.empty();

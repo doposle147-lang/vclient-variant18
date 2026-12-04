@@ -1,3 +1,11 @@
+/**
+ * @file data_writer.cpp
+ * @author Вдовенков В.В.
+ * @version 1.0
+ * @date 2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация класса DataWriter
+ */
 #include "data_writer.h"
 #include "errors.h"
 #include <fstream>

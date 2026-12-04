@@ -1,3 +1,11 @@
+/**
+ * @file communicator.cpp
+ * @author Вдовенков В.В.
+ * @version 1.0
+ * @date 2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация класса Communicator
+ */
 #include "communicator.h"
 #include "authenticator.h"
 #include "errors.h"
@@ -11,10 +19,14 @@
 #include <cstring>
 #include <memory>
 
-// таймаут ожидания данных от сервера, секунд
+/// Таймаут ожидания данных от сервера, секунд
 static const int RECV_TIMEOUT = 180;
 
-// текст системной ошибки по ее коду
+/**
+ * @brief Текст системной ошибки по ее коду
+ * @param [in] err код ошибки (значение errno)
+ * @return описание ошибки (для таймаута - сообщение об истечении таймаута)
+ */
 static std::string errText(int err)
 {
     if (err == EAGAIN || err == EWOULDBLOCK)
@@ -22,7 +34,11 @@ static std::string errText(int err)
     return std::strerror(err);
 }
 
-// проверка, что строка является солью: 16 шестнадцатеричных цифр
+/**
+ * @brief Проверка, что строка является солью SALT16
+ * @param [in] s строка, полученная от сервера
+ * @return true, если строка состоит ровно из 16 шестнадцатеричных цифр
+ */
 static bool isSalt(const std::string& s)
 {
     if (s.size() != 16)
